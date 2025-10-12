@@ -4,6 +4,8 @@ import { FcGoogle } from "react-icons/fc";
 import { useNavigate } from "react-router";
 import axiosInstance from "../api/axios";
 import { ClipLoader } from "react-spinners";
+import { useDispatch } from "react-redux";
+import { setUserData } from "../redux/userSlice";
 
 function SignIn() {
   const primaryColor = "#ff4d2d";
@@ -15,6 +17,7 @@ function SignIn() {
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch()
 
   const handleSignIn = async () => {
     setLoading(true);
@@ -24,7 +27,7 @@ function SignIn() {
         { email, password },
         { withCredentials: true }
       );
-      console.log(res.data);
+      dispatch(setUserData(res.data));
       setErr("");
       setLoading(false);
     } catch (error) {

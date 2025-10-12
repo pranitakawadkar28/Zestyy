@@ -1,10 +1,10 @@
 import express from "express"
 import * as  userController from "../controllers/user.controllers.js"
-import isAuth from "../middlewares/isAuth.js"
+import isAuth from "../middleware/isAuth.js";
 
+const router=express.Router()
 
-const userRouter=express.Router()
+router.get("/current", isAuth, userController.getCurrentUser)
+router.post('/update-location',isAuth, userController.updateUserLocation)
 
-userRouter.get("/current", isAuth, userController.getCurrentUser)
-
-export default userRouter
+export default router

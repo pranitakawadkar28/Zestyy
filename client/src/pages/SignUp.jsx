@@ -2,8 +2,10 @@ import React, { useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { useNavigate } from "react-router";
-import axiosInstance from "../api/axios";
 import { ClipLoader } from "react-spinners";
+import { useDispatch } from "react-redux";
+import { setUserData } from "../redux/userSlice";
+import axiosInstance, { serverUrl } from "../api/axios";
 
 function SignUp() {
   const primaryColor = "#ff4d2d";
@@ -19,6 +21,7 @@ function SignUp() {
   const [mobile, setMobile] = useState("");
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
 
   const handleSignUp = async () => {
     setLoading(true);
@@ -28,7 +31,7 @@ function SignUp() {
         { fullName, email, password, mobile, role },
         { withCredentials: true }
       );
-      console.log(result.data);
+      dispatch(setUserData(result.data))
       setErr("");
       setLoading(false);
     } catch (error) {
@@ -39,7 +42,7 @@ function SignUp() {
 
   const handleGoogleSignUp = () => {
     // Redirect user to backend Google OAuth
-    window.location.href = "http://localhost:8000/api/auth/google";
+    window.location.href = `${serverUrl}/auth/google`;
   };
 
   return (

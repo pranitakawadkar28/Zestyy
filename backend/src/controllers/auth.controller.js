@@ -156,7 +156,7 @@ export const googleCallback = (req, res) => {
     });
 
     // Redirect to frontend dashboard
-    res.redirect(`${process.env.FRONTEND_URL}/dashboard`);
+    res.redirect(`${process.env.FRONTEND_URL}/`);
   } catch (error) {
     res.status(500).json({ message: `Google OAuth error: ${error.message}` });
   }
